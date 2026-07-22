@@ -1,0 +1,7 @@
+CourseID,CourseName,DurationDays,Instructor,Credits,AvailableModalities
+WMS101,Warehouse Management Systems,3,XXX XXX,1.0,"In-Person, Online Live"
+TMS102,Transportation Management Systems,3,XXX XXX,1.0,"Online Live, Async"
+SAF201,Safety & Compliance,2,XXX XXX,0.5,In-Person
+LEAD301,Leadership Foundations,4,XXX XXX,1.0,"In-Person, Online Live"
+COMM202,Customer Experience Excellence,3,XXX XXX,1.0,"In-Person, Online Live, Async"
+DATA401,Data Analytics for Operations,5,XXX XXX,1.5,"Online Live, Async"

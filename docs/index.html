@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terra Nova Learning Academy — Engagement Analytics</title>
+<meta name="description" content="Two Tableau dashboards analyzing corporate training engagement across 6,000 employees and six global offices.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+<style>
+  :root{
+    --ink:#17251F;
+    --paper:#EFEEE8;
+    --sage:#6E9075;
+    --ochre:#B5822A;
+    --graphite:#5C635E;
+    --rule:#D3D2C9;
+    --display:"Fraunces",Georgia,serif;
+    --body:"Inter",system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--body);font-size:17px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  a{color:var(--ink);text-decoration-color:var(--sage);text-underline-offset:3px}
+  a:hover{color:var(--sage)}
+  :focus-visible{outline:2px solid var(--ochre);outline-offset:3px}
+
+  /* ---- masthead ---- */
+  header{padding:80px 0 56px;border-bottom:1px solid var(--rule)}
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--graphite);margin:0 0 22px;
+  }
+  h1{
+    font-family:var(--display);font-weight:600;font-size:clamp(2.4rem,5.6vw,4.1rem);
+    line-height:1.04;letter-spacing:-.02em;margin:0 0 20px;max-width:16ch;
+  }
+  .standfirst{font-size:1.18rem;max-width:60ch;margin:0 0 34px;color:var(--graphite)}
+  .standfirst strong{color:var(--ink);font-weight:500}
+  .meta{
+    display:flex;flex-wrap:wrap;gap:0 40px;font-family:var(--mono);font-size:12.5px;
+    letter-spacing:.04em;color:var(--graphite);border-top:1px solid var(--rule);padding-top:22px;
+  }
+  .meta b{display:block;color:var(--ink);font-weight:500;letter-spacing:.1em;
+    text-transform:uppercase;font-size:11px;margin-bottom:5px}
+
+  /* ---- stage rail (the sequence is real: prep -> explore -> decide) ---- */
+  .stages{padding:64px 0 12px}
+  .stage{
+    display:grid;grid-template-columns:78px 1fr;gap:0 28px;
+    padding-bottom:44px;position:relative;
+  }
+  .stage:not(:last-child)::before{
+    content:"";position:absolute;left:23px;top:46px;bottom:6px;width:1px;background:var(--rule);
+  }
+  .marker{
+    width:46px;height:46px;border-radius:50%;border:1px solid var(--sage);
+    display:grid;place-items:center;font-family:var(--mono);font-size:13px;color:var(--sage);
+    background:var(--paper);position:relative;z-index:1;
+  }
+  .stage h2{
+    font-family:var(--display);font-weight:600;font-size:1.55rem;margin:8px 0 10px;letter-spacing:-.01em;
+  }
+  .stage p{margin:0 0 12px;max-width:66ch}
+  .stage p:last-child{margin-bottom:0}
+
+  /* ---- dashboards ---- */
+  .viz-section{padding:56px 0;border-top:1px solid var(--rule)}
+  .viz-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px;margin-bottom:8px}
+  .viz-head h2{font-family:var(--display);font-weight:600;font-size:1.9rem;margin:0;letter-spacing:-.015em}
+  .tag{
+    font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ochre);border:1px solid var(--ochre);border-radius:2px;padding:3px 8px;
+  }
+  .viz-note{color:var(--graphite);max-width:68ch;margin:0 0 26px}
+  .viz-frame{
+    background:#fff;border:1px solid var(--rule);overflow:hidden;position:relative;
+  }
+  .viz-scaler{transform-origin:top left}
+  .viz-fallback{
+    padding:44px 28px;text-align:center;color:var(--graphite);font-size:.95rem;
+  }
+  .viz-links{
+    margin-top:14px;font-family:var(--mono);font-size:12.5px;letter-spacing:.03em;
+    display:flex;flex-wrap:wrap;gap:8px 26px;
+  }
+
+  /* ---- method ---- */
+  .method{padding:60px 0 90px;border-top:1px solid var(--rule)}
+  .method h2{font-family:var(--display);font-weight:600;font-size:1.9rem;margin:0 0 30px;letter-spacing:-.015em}
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:36px}
+  .cols h3{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;
+    color:var(--ochre);margin:0 0 10px;font-weight:500;
+  }
+  .cols p{margin:0 0 12px;font-size:16px}
+  footer{
+    border-top:1px solid var(--rule);padding:30px 0 60px;
+    font-family:var(--mono);font-size:12px;color:var(--graphite);letter-spacing:.03em;
+  }
+  @media (max-width:640px){
+    header{padding:52px 0 40px}
+    .stage{grid-template-columns:1fr;gap:14px}
+    .stage:not(:last-child)::before{display:none}
+    .meta{gap:0 26px;row-gap:18px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Graduate coursework · Analytics Design &amp; Application</p>
+    <h1>How a company engages with its own training program</h1>
+    <p class="standfirst">
+      Terra Nova Coffee is a real company; whether the data supplied for these cases is real or
+      synthetic was never made clear to us. It covers <strong>6,000 employees and 5,789 enrollments</strong>
+      in the Terra Nova Learning Academy — the company's internal set of corporate training courses —
+      with identifying fields redacted.
+    </p>
+    <div class="meta">
+      <div><b>Role</b>Data preparation &amp; dashboard design</div>
+      <div><b>Tools</b>Tableau Desktop · Python · Excel</div>
+      <div><b>Data</b>4 source files → 1 table, 29 features</div>
+      <div><b>Code</b><a href="https://github.com/ethanpochna-jpg/tnla-learning-academy-dashboards">Repository</a></div>
+    </div>
+  </div>
+</header>
+
+<section class="stages" aria-label="Project stages">
+  <div class="wrap">
+
+    <div class="stage">
+      <div class="marker">01</div>
+      <div>
+        <h2>Prepare</h2>
+        <p>
+          The source material arrived as separate CSV files. Preparation meant merging them and
+          running masked search-and-count procedures to produce one dataset in which each row is an
+          enrollment instance, carrying the employee's information, the course's information, the
+          enrollment's own fields, and calculated columns derived from the two.
+        </p>
+        <p>
+          Employees with no enrollments are kept as rows rather than dropped, so non-participation
+          stays visible in any engagement measure. This work was done for the earlier case and carried
+          forward into the final one — which is why both dashboards belong to a single project.
+        </p>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="marker">02</div>
+      <div>
+        <h2>Explore</h2>
+        <p>
+          Most of the Tableau work was experimentation: reams of data exploration and chart
+          prototypes iterated through before the final layout was settled on. What remains visible is
+          30-plus worksheets and 100-plus calculated fields testing completion and learning gain
+          against role, tenure, modality, course duration, credits, and intake proficiency.
+        </p>
+        <p>
+          It also carries the more advanced Tableau technique in the project: parameter-driven
+          percentile thresholds, level-of-detail expressions fixed to location, and standardized
+          learning-gain measures.
+        </p>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="marker">03</div>
+      <div>
+        <h2>Decide</h2>
+        <p>
+          The brief was to build a dashboard giving insight into how different groups at the
+          company engage with the courses. What survived exploration is a single filterable screen:
+          completion rate, average intake proficiency, average net proficiency gained, and the
+          relationship between completion and learning gain.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="viz-section" id="final">
+  <div class="wrap">
+    <div class="viz-head">
+      <h2>Final dashboard</h2><span class="tag">Stage 03 · Decide</span>
+    </div>
+    <p class="viz-note">
+      Group project. I handled the bulk of the data work; once I provided the prepared data, chart
+      sheets for half of the dashboard's charts were contributed by my teammates, and their feedback
+      on formatting was crucial to achieving the final polished aesthetic.
+    </p>
+    <div class="viz-frame">
+      <div class="viz-scaler" data-viz
+           data-src="https://public.tableau.com/views/TNLA-dashboard-compressed/FinalDashboard"
+           data-w="2035" data-h="1229">
+        <div class="viz-fallback">Loading dashboard…</div>
+      </div>
+    </div>
+    <div class="viz-links">
+      <a href="https://public.tableau.com/views/TNLA-dashboard-compressed/FinalDashboard">Open on Tableau Public ↗</a>
+      <a href="https://github.com/ethanpochna-jpg/tnla-learning-academy-dashboards/blob/main/tableau/case2_final_dashboard.twbx">Download workbook ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="viz-section" id="eda">
+  <div class="wrap">
+    <div class="viz-head">
+      <h2>Exploratory dashboard</h2><span class="tag">Stage 02 · Explore</span>
+    </div>
+    <p class="viz-note">
+      The earlier case, and the more technically involved of the two — the data preparation for the
+      whole project originates here. Sole author: all data handling and all Tableau work.
+    </p>
+    <div class="viz-frame">
+      <div class="viz-scaler" data-viz
+           data-src="https://public.tableau.com/views/TNLA-EDA-dashboard/Dashboard2"
+           data-w="1000" data-h="800">
+        <div class="viz-fallback">Loading dashboard…</div>
+      </div>
+    </div>
+    <div class="viz-links">
+      <a href="https://public.tableau.com/views/TNLA-EDA-dashboard/Dashboard2">Open on Tableau Public ↗</a>
+      <a href="https://github.com/ethanpochna-jpg/tnla-learning-academy-dashboards/blob/main/tableau/case1_eda_dashboard.twbx">Download workbook ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="method">
+  <div class="wrap">
+    <h2>What I'd do differently</h2>
+    <div class="cols">
+      <div>
+        <h3>The data model</h3>
+        <p>
+          Generally speaking, a single combined fact-and-attribute table is a terrible way to do
+          things, and I would operate differently now. It did simplify operations in Excel and Python
+          as well as many operations in Tableau, and given the already simple nature of the data —
+          29 features, six of them redacted anyway — and the one-off nature of the dashboard, the
+          approach was somewhat justified.
+        </p>
+        <p>
+          It is not something I would consider inside a production data pipeline: it duplicates
+          attribute data across every enrollment row, makes count-based measures easy to get wrong,
+          and would not survive a second fact grain. A star schema is the correct shape.
+        </p>
+      </div>
+      <div>
+        <h3>The empty script</h3>
+        <p>
+          <code>combine.py</code> and <code>combine.ipynb</code> sit in the repository at zero
+          bytes — the originals are no longer accessible. They are kept rather than deleted because
+          they mark where the work sat, and because a meaningful share of it happened inside Tableau
+          rather than upstream in Python.
+        </p>
+        <p>The merged output survives, and the repository documents enough of the join logic to rebuild the script from the raw files.</p>
+      </div>
+      <div>
+        <h3>About the data</h3>
+        <p>
+          Supplied as course material, with identifying fields pre-redacted: names, email,
+          supervisor ID, pay grade, and instructor. Several markers in the files suggest the records
+          are at minimum heavily synthesized.
+        </p>
+        <p>Full provenance, schema, and grain notes are in the repository.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Terra Nova Learning Academy — Engagement Analytics ·
+    <a href="https://github.com/ethanpochna-jpg/tnla-learning-academy-dashboards">Source on GitHub</a>
+  </div>
+</footer>
+
+<script type="module">
+  import { TableauViz } from "https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js";
+
+  document.querySelectorAll("[data-viz]").forEach(host => {
+    const nativeW = +host.dataset.w, nativeH = +host.dataset.h;
+    const frame = host.parentElement;
+
+    const viz = new TableauViz();
+    viz.src = host.dataset.src;
+    viz.width = nativeW + "px";
+    viz.height = nativeH + "px";
+    viz.hideTabs = true;
+    viz.toolbar = "bottom";
+
+    viz.addEventListener("firstinteractive", () => {
+      const fb = host.querySelector(".viz-fallback");
+      if (fb) fb.remove();
+    });
+
+    host.appendChild(viz);
+
+    const fit = () => {
+      const scale = Math.min(1, frame.clientWidth / nativeW);
+      host.style.transform = `scale(${scale})`;
+      frame.style.height = (nativeH * scale) + "px";
+    };
+    fit();
+    window.addEventListener("resize", fit);
+  });
+</script>
+
+</body>
+</html>

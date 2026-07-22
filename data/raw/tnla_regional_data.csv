@@ -1,0 +1,7 @@
+LocationID,OfficeName,AddressLine1,City,StateProvince,PostalCode,Country,PhoneNumber,EmailAddress,OfficeManager,OpeningDate,TimeZone,Latitude,Longitude
+LON,London Global HQ,12 Roastery Lane,London,,W1D 3QF,United Kingdom,+44 20 7946 2100,london.office@terranova.com,Daniel Whitmore,4/17/1993,GMT (British Time),51.5074,-0.1278
+TOR,Toronto Operations Hub,415 Front Street E,Toronto,ON,M5A 1G9,Canada,+1 416 555 0145,toronto.office@terranova.com,Priya Nanduri,6/20/2002,Eastern Time,43.6532,-79.3832
+NYC,New York City Distribution Center,245 Hudson Street,New York City,NY,10013,USA,+1 212 555 3487,nyc.office@terranova.com,Jason Miller,9/8/2004,Eastern Time,40.7128,-74.006
+MEX,Mexico City Manufacturing Hub,Av. Reforma 1020,Mexico City,CDMX,6600,Mexico,+52 55 5551 3478,mexico.office@terranova.com,Gabriela Luna,3/4/2014,Central Time (Mexico),19.4326,-99.1332
+WAW,Warsaw Regional Center,78 Nowy Swiat,Warsaw,,00-046,Poland,+48 22 555 2390,warsaw.office@terranova.com,Tomasz Nowak,5/27/2008,Central European Time,52.2297,21.0122
+SGP,Singapore Asia-Pacific Hub,27 Harbourfront Ave,Singapore,,98312,Singapore,+65 6555 3477,singapore.office@terranova.com,Mei Ling Tan,11/10/2013,Singapore Standard Time,1.3521,103.8198

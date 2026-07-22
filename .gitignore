@@ -1,0 +1,66 @@
+# ---- Tableau ----------------------------------------------------------------
+# Keep packaged .twbx (self-contained). Ignore everything Tableau regenerates.
+*.hyper
+*.tde
+*.tdsx
+*.twbr
+*.twbx.bak
+*.log
+*.lock
+Logs/
+TableauTemp/
+Bookmarks/
+Shapes/
+"My Tableau Repository"/
+# Unpackaged .twb files: the .twbx equivalents are committed instead.
+# Delete this line if you deliberately want to version a bare .twb.
+*.twb
+
+# ---- Python -----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.Python
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+.python-version
+
+# ---- Secrets ----------------------------------------------------------------
+.env
+.env.*
+*.pem
+*.key
+secrets.toml
+.streamlit/secrets.toml
+
+# ---- Windows / OneDrive -----------------------------------------------------
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+desktop.ini
+$RECYCLE.BIN/
+*.lnk
+*.tmp
+~$*
+.~lock.*
+
+# ---- macOS ------------------------------------------------------------------
+.DS_Store
+.AppleDouble
+._*
+
+# ---- Editors ----------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+
+# ---- Large / course-supplied material not for redistribution ----------------
+# See README: these were deliberately excluded from the repo.
+*.pptx
+*Brochure*
+*Data Dictionary*
+*Case_Overview*
